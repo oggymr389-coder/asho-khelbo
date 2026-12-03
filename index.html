@@ -3,18 +3,39 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>গেম ডাউনলোড</title>
+<title>আসো খেলবো – খেলা হবে !! | ফ্রি Android গেম ডাউনলোড</title>
+<meta name="description" content="আসো খেলবো: ছোটদের জন্য ফ্রি Android গেম ডাউনলোড পেইজ। বড় বাটনে চাপুন, বাংলায় ইন্সটলের নির্দেশনা দেখুন, আর খেলা শুরু করুন। খেলা হবে !!">
+<meta name="theme-color" content="#1e8e3e">
+<link rel="canonical" href="https://oggymr389-coder.github.io/asho-khelbo/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%AE%3C/text%3E%3C/svg%3E">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="bn_BD">
+<meta property="og:site_name" content="আসো খেলবো">
+<meta property="og:title" content="আসো খেলবো – খেলা হবে !!">
+<meta property="og:description" content="ফ্রি Android গেম ডাউনলোড করুন। বড় বাটনে চাপুন, আর খেলা শুরু করুন!">
+<meta property="og:url" content="https://oggymr389-coder.github.io/asho-khelbo/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="আসো খেলবো – খেলা হবে !!">
+<meta name="twitter:description" content="ফ্রি Android গেম ডাউনলোড করুন। বড় বাটনে চাপুন, আর খেলা শুরু করুন!">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"আসো খেলবো","alternateName":"Asho Khelbo","url":"https://oggymr389-coder.github.io/asho-khelbo/","inLanguage":"bn"}
+</script>
+
 <style>
   :root {
     --bg: #f4f7fb; --card: #ffffff; --text: #1b1f2a; --muted: #5b6475;
     --accent: #1e8e3e; --accent-dark: #166b2e; --border: #dfe5ee;
     --warn-bg: #fff6e0; --warn-text: #7a5200; --ph: #e6ecf5;
+    --hero-a: #1e8e3e; --hero-b: #0f5f29; --pill: #ffd23f; --pill-text: #3a2b00;
   }
   @media (prefers-color-scheme: dark) {
     :root {
       --bg: #12151c; --card: #1c212c; --text: #f0f3f8; --muted: #a3adbf;
       --accent: #2fb457; --accent-dark: #25914a; --border: #2b3242;
       --warn-bg: #3a2f10; --warn-text: #ffd98a; --ph: #262d3b;
+      --hero-a: #1f7a3b; --hero-b: #0d3f1e;
     }
   }
   * { box-sizing: border-box; }
@@ -24,7 +45,20 @@
     font-size: 18px; line-height: 1.6;
   }
   .wrap { max-width: 480px; margin: 0 auto; }
-  h1 { text-align: center; font-size: 28px; margin: 8px 0 20px; }
+
+  .hero {
+    background: linear-gradient(160deg, var(--hero-a), var(--hero-b));
+    color: #fff; text-align: center; border-radius: 24px;
+    padding: 28px 18px 30px; margin: 4px 0 22px;
+  }
+  .hero .emoji { font-size: 44px; line-height: 1; }
+  .hero h1 { margin: 6px 0 12px; font-size: 40px; line-height: 1.25; font-weight: 800; }
+  .slogan {
+    display: inline-block; background: var(--pill); color: var(--pill-text);
+    font-weight: 800; font-size: 22px; padding: 4px 22px; border-radius: 999px;
+    transform: rotate(-2deg);
+  }
+
   .card {
     background: var(--card); border: 1px solid var(--border);
     border-radius: 20px; overflow: hidden; margin-bottom: 18px;
@@ -41,6 +75,7 @@
     text-align: center; text-decoration: none; font-size: 24px; font-weight: 700; border-radius: 16px;
   }
   .btn:active { background: var(--accent-dark); }
+  .btn:focus-visible, .alt a:focus-visible { outline: 3px solid var(--pill); outline-offset: 3px; }
   .alt { text-align: center; font-size: 15px; color: var(--muted); margin: 12px 0 0; }
   .alt a { color: var(--accent); }
   .steps { padding: 20px; }
@@ -59,9 +94,13 @@
 </head>
 <body>
 <div class="wrap">
-  <h1>🎮 গেম ডাউনলোড</h1>
+  <header class="hero">
+    <div class="emoji" aria-hidden="true">🎮</div>
+    <h1>আসো খেলবো</h1>
+    <div class="slogan">খেলা হবে !!</div>
+  </header>
 
-  <div id="list"><div class="state">লোড হচ্ছে…</div></div>
+  <main id="list"><div class="state">লোড হচ্ছে…</div></main>
 
   <div class="card steps">
     <h2>কীভাবে ইন্সটল করবেন</h2>
@@ -79,7 +118,7 @@
     📌 Facebook বা Messenger এর ভেতরের ব্রাউজারে ডাউনলোড না হলে উপরে ডানদিকের <b>⋮</b> চেপে <b>“Open in Chrome”</b> দিন।
   </div>
 
-  <footer>© <span id="year"></span></footer>
+  <footer>© <span id="year"></span> আসো খেলবো</footer>
 </div>
 
 <script type="module">
