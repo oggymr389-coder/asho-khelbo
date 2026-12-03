@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>গেম ডাউনলোড</title>
+<style>
+  :root {
+    --bg: #f4f7fb; --card: #ffffff; --text: #1b1f2a; --muted: #5b6475;
+    --accent: #1e8e3e; --accent-dark: #166b2e; --border: #dfe5ee;
+    --warn-bg: #fff6e0; --warn-text: #7a5200; --ph: #e6ecf5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #12151c; --card: #1c212c; --text: #f0f3f8; --muted: #a3adbf;
+      --accent: #2fb457; --accent-dark: #25914a; --border: #2b3242;
+      --warn-bg: #3a2f10; --warn-text: #ffd98a; --ph: #262d3b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 16px; background: var(--bg); color: var(--text);
+    font-family: "Noto Sans Bengali", "Kalpurush", "SolaimanLipi", system-ui, sans-serif;
+    font-size: 18px; line-height: 1.6;
+  }
+  .wrap { max-width: 480px; margin: 0 auto; }
+  h1 { text-align: center; font-size: 28px; margin: 8px 0 20px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 20px; overflow: hidden; margin-bottom: 18px;
+  }
+  .card:target { outline: 3px solid var(--accent); }
+  .cover { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; background: var(--ph); }
+  .ph { width: 100%; aspect-ratio: 16 / 9; background: var(--ph); display: flex; align-items: center; justify-content: center; font-size: 64px; }
+  .body { padding: 18px 20px 22px; }
+  .body h2 { margin: 0 0 4px; font-size: 24px; }
+  .meta { color: var(--muted); font-size: 15px; margin: 0 0 10px; }
+  .desc { margin: 0 0 16px; font-size: 17px; white-space: pre-line; }
+  .btn {
+    display: block; width: 100%; padding: 20px 12px; background: var(--accent); color: #fff;
+    text-align: center; text-decoration: none; font-size: 24px; font-weight: 700; border-radius: 16px;
+  }
+  .btn:active { background: var(--accent-dark); }
+  .alt { text-align: center; font-size: 15px; color: var(--muted); margin: 12px 0 0; }
+  .alt a { color: var(--accent); }
+  .steps { padding: 20px; }
+  .steps h2 { font-size: 22px; margin: 0 0 12px; }
+  ol { margin: 0; padding: 0; list-style: none; counter-reset: s; }
+  ol li { counter-increment: s; position: relative; padding: 10px 0 10px 52px; border-top: 1px solid var(--border); }
+  ol li:first-child { border-top: 0; }
+  ol li::before {
+    content: counter(s); position: absolute; left: 0; top: 10px; width: 38px; height: 38px;
+    border-radius: 50%; background: var(--accent); color: #fff; font-weight: 700; text-align: center; line-height: 38px;
+  }
+  .warn { background: var(--warn-bg); color: var(--warn-text); padding: 16px 18px; font-size: 16px; border: 0; }
+  .state { text-align: center; color: var(--muted); padding: 30px 0; }
+  footer { text-align: center; color: var(--muted); font-size: 14px; margin: 20px 0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🎮 গেম ডাউনলোড</h1>
+
+  <div id="list"><div class="state">লোড হচ্ছে…</div></div>
+
+  <div class="card steps">
+    <h2>কীভাবে ইন্সটল করবেন</h2>
+    <ol>
+      <li>যে গেমটা চান তার সবুজ <b>ডাউনলোড</b> বাটনে চাপুন।</li>
+      <li>ফোন জিজ্ঞেস করলে <b>“ডাউনলোড”</b> বা <b>“Download anyway”</b> চাপুন।</li>
+      <li>ডাউনলোড শেষ হলে নোটিফিকেশন বা <b>Downloads</b> ফোল্ডারে ফাইলটি চাপুন।</li>
+      <li>“Install unknown apps” লেখা এলে <b>Settings</b> চাপুন এবং <b>Allow from this source</b> চালু করুন।</li>
+      <li>ফিরে এসে <b>Install</b> চাপুন, তারপর <b>Open</b>।</li>
+    </ol>
+  </div>
+
+  <div class="card warn">
+    ℹ️ ফোন একটু সতর্কবার্তা দেখাতে পারে, কারণ অ্যাপ Play Store থেকে আসছে না। এটা স্বাভাবিক। যার কাছ থেকে লিংক পেয়েছেন তাকে বিশ্বাস করলেই ইন্সটল করুন।<br><br>
+    📌 Facebook বা Messenger এর ভেতরের ব্রাউজারে ডাউনলোড না হলে উপরে ডানদিকের <b>⋮</b> চেপে <b>“Open in Chrome”</b> দিন।
+  </div>
+
+  <footer>© <span id="year"></span></footer>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getFirestore, collection, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+  import { firebaseConfig } from "./firebase-config.js";
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+  const list = document.getElementById("list");
+
+  function directLink(id) {
+    return "https://drive.usercontent.google.com/download?id=" + id + "&export=download&confirm=t";
+  }
+  function viewLink(id) {
+    return "https://drive.google.com/file/d/" + id + "/view";
+  }
+  function el(tag, cls, text) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+  function banglaDate(iso) {
+    try { return new Date(iso).toLocaleDateString("bn-BD", { year: "numeric", month: "long", day: "numeric" }); }
+    catch (e) { return ""; }
+  }
+
+  function renderGame(id, g) {
+    const card = el("div", "card");
+    card.id = id;
+
+    if (g.imageUrl) {
+      const img = el("img", "cover");
+      img.alt = g.name || "";
+      img.loading = "lazy";
+      img.src = g.imageUrl;
+      img.onerror = function () { img.replaceWith(el("div", "ph", "🎮")); };
+      card.appendChild(img);
+    } else {
+      card.appendChild(el("div", "ph", "🎮"));
+    }
+
+    const body = el("div", "body");
+    body.appendChild(el("h2", "", g.name || "নামহীন গেম"));
+
+    const bits = ["Android"];
+    if (g.version) bits.unshift("ভার্সন " + g.version);
+    if (g.sizeMB) bits.push(g.sizeMB + " MB");
+    if (g.modified) bits.push("আপডেট: " + banglaDate(g.modified));
+    body.appendChild(el("p", "meta", bits.join(" · ")));
+
+    if (g.description) body.appendChild(el("p", "desc", g.description));
+
+    const a = el("a", "btn", "⬇️ ডাউনলোড করুন");
+    a.href = directLink(g.fileId);
+    body.appendChild(a);
+
+    const alt = el("p", "alt", "ডাউনলোড শুরু না হলে ");
+    const l = el("a", "", "এখানে চাপুন");
+    l.href = viewLink(g.fileId);
+    l.target = "_blank";
+    l.rel = "noopener";
+    alt.appendChild(l);
+    body.appendChild(alt);
+
+    card.appendChild(body);
+    return card;
+  }
+
+  async function load() {
+    try {
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+      const snap = await getDocs(query(collection(db, "games"), orderBy("createdAt", "desc")));
+      list.textContent = "";
+      if (snap.empty) {
+        list.appendChild(el("div", "state", "এখনো কোনো গেম যোগ করা হয়নি।"));
+        return;
+      }
+      snap.forEach(function (d) { list.appendChild(renderGame(d.id, d.data())); });
+      if (location.hash) {
+        const t = document.getElementById(location.hash.slice(1));
+        if (t) t.scrollIntoView();
+      }
+    } catch (e) {
+      console.error(e);
+      list.textContent = "";
+      list.appendChild(el("div", "state", "গেমের তালিকা লোড করা যায়নি। ইন্টারনেট দেখে আবার চেষ্টা করুন।"));
+    }
+  }
+  load();
+</script>
+</body>
+</html>
