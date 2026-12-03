@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://oggymr389-coder.github.io/asho-khelbo/sitemap.xml
