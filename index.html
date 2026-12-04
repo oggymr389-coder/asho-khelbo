@@ -141,9 +141,11 @@
   const list = document.getElementById("list");
 
   function directLink(id) {
+    if (id.startsWith("https://")) return id;
     return "https://drive.usercontent.google.com/download?id=" + id + "&export=download&confirm=t";
   }
   function viewLink(id) {
+    if (id.startsWith("https://")) return id;
     return "https://drive.google.com/file/d/" + id + "/view";
   }
   function el(tag, cls, text) {
@@ -155,6 +157,21 @@
   function banglaDate(iso) {
     try { return new Date(iso).toLocaleDateString("bn-BD", { year: "numeric", month: "long", day: "numeric" }); }
     catch (e) { return ""; }
+  }
+
+  // GitHub লিংক হলে সাইজ আর আপডেটের তারিখ নিজে থেকে আনে
+  async function showReleaseInfo(line, g) {
+    const m = (g.fileId || "").match(/^https:\/\/github\.com\/([^\/]+\/[^\/]+)\/releases\/download\/([^\/]+)\/([^\/?#]+)$/);
+    if (!m) return;
+    try {
+      const res = await fetch("https://api.github.com/repos/" + m[1] + "/releases/tags/" + m[2]);
+      if (!res.ok) return;
+      const file = (await res.json()).assets.find(function (x) { return x.name === m[3]; });
+      if (!file) return;
+      const bits = ["Android", (file.size / (1024 * 1024)).toFixed(1) + " MB", "আপডেট: " + banglaDate(file.updated_at)];
+      if (g.version) bits.unshift("ভার্সন " + g.version);
+      line.textContent = bits.join(" · ");
+    } catch (e) { console.warn(e); }
   }
 
   function renderGame(id, g) {
@@ -179,7 +196,9 @@
     if (g.version) bits.unshift("ভার্সন " + g.version);
     if (g.sizeMB) bits.push(g.sizeMB + " MB");
     if (g.modified) bits.push("আপডেট: " + banglaDate(g.modified));
-    body.appendChild(el("p", "meta", bits.join(" · ")));
+    const metaLine = el("p", "meta", bits.join(" · "));
+    body.appendChild(metaLine);
+    showReleaseInfo(metaLine, g);
 
     if (g.description) body.appendChild(el("p", "desc", g.description));
 

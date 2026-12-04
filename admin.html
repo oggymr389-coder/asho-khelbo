@@ -81,7 +81,7 @@
     <div class="card">
       <h2 id="formTitle">নতুন গেম যোগ করুন</h2>
 
-      <label for="apkLink">১. APK-এর Google Drive Public লিংক</label>
+      <label for="apkLink">১. APK-এর লিংক (GitHub Release বা Google Drive)</label>
       <input id="apkLink" type="url" inputmode="url" placeholder="https://drive.google.com/file/d/.../view" autocomplete="off">
       <p class="hint">লিংক পেস্ট করলেই নাম, ভার্সন, সাইজ নিজে বসবে (Drive API key দিলে)।</p>
       <p id="status"></p>
@@ -137,6 +137,7 @@
   function extractDriveId(text) {
     if (!text) return "";
     text = text.trim();
+    if (text.startsWith("https://github.com/")) return text;
     let m = text.match(/\/d\/([a-zA-Z0-9_-]{10,})/);
     if (m) return m[1];
     m = text.match(/[?&]id=([a-zA-Z0-9_-]{10,})/);
@@ -205,6 +206,11 @@
     const id = extractDriveId(apkLink.value);
     if (!apkLink.value.trim()) { setStatus(""); return; }
     if (!id) { setStatus("লিংক থেকে FILE_ID পাওয়া যায়নি।", "bad"); return; }
+    if (id.startsWith("https://github.com/")) {
+      meta = { sizeMB: "", modified: "" };
+      setStatus("GitHub লিংক পাওয়া গেছে ✔ (সাইজ ও তারিখ সাইটে নিজে বসবে। নাম হাতে লিখুন।)", "ok");
+      return;
+    }
     if (!DRIVE_API_KEY) {
       setStatus("FILE_ID পাওয়া গেছে ✔। (Drive API key নেই, তাই নাম/ভার্সন হাতে লিখুন।)", "ok");
       return;
@@ -336,7 +342,7 @@
 
   function startEdit(id, g) {
     editingId = id;
-    apkLink.value = "https://drive.google.com/file/d/" + g.fileId + "/view";
+    apkLink.value = g.fileId.startsWith("https://") ? g.fileId : "https://drive.google.com/file/d/" + g.fileId + "/view";
     imgLink.value = g.imageUrl || "";
     nameIn.value = g.name || "";
     verIn.value = g.version || "";
